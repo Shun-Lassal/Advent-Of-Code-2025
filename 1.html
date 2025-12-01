@@ -25,13 +25,15 @@
             lines.forEach(instruction => {
                 if(instruction[0] == 'L') {
                     
-                    // rollSafe('L', )
+                    const result = instruction.slice(1)
+                    console.log(result);
+                    rollSafe('L', result);
                 }
                 else
                 {
-                    instruction.shift()
-                    console.log(instruction);
-                    console.log('R');
+                    const result = instruction.slice(1)
+                    console.log(result);
+                    rollSafe('R', result);
                 }
             });
             
