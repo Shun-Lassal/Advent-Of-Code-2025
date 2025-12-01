@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advent of Code 2025 - 1 </title>
+</head>
+<body>
+    <textarea name="intructions" id="intructions"></textarea>
+    <button id="go">Get password!</button>
+    <span>Password is: </span>
+    <span id="password">0</span>
+
+    <script>
+        const go = document.getElementById('go');
+        const instructionsDom = document.getElementById('intructions');
+        const password = document.getElementById('password');
+        const safeStart = 50;
+
+        go.addEventListener('click', () => {
+            const rawText = instructionsDom.value;
+            const lines = rawText.split('\n');
+
+
+            lines.forEach(instruction => {
+                if(instruction[0] == 'L') {
+                    
+                    // rollSafe('L', )
+                }
+                else
+                {
+                    instruction.shift()
+                    console.log(instruction);
+                    console.log('R');
+                }
+            });
+            
+
+        });
+
+        function rollSafe(direction, nbr) {
+            
+        }
+    </script>
+</body>
+</html>
