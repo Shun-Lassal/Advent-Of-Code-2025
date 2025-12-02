@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advent of Code 2025 - 1_1 </title>
+</head>
+<body>
+    <textarea name="intructions" id="intructions"></textarea>
+    <button id="go">Get password!</button>
+    <span>Password is: </span>
+    <span id="password">0</span>
+
+    <script>
+        const go = document.getElementById('go');
+        const instructionsDom = document.getElementById('intructions');
+        const password = document.getElementById('password');
+        let safeInt = 50;
+        let timesOfZero = 0;
+
+        go.addEventListener('click', () => {
+            let safeInt = 50;
+            let timesOfZero = 0;
+            const rawText = instructionsDom.value;
+            const lines = rawText.split('\n');
+
+            lines.forEach(instruction => {
+                const direction = instruction[0];
+                const steps = instruction.slice(1);
+                if(direction != '') {
+                    console.log(direction, steps)
+                }
+
+
+                const result = rollSafe(safeInt, direction, steps);
+                safeInt = result.position;
+
+                if (result.landedOnZero) {
+                    timesOfZero = timesOfZero + 1;
+                }
+            });
+            
+            password.innerText = timesOfZero;
+        });
+
+        function rollSafe(current, direction, nbr) {
+
+            for (let i = 0; i < nbr; i++) {
+                
+                if (direction == 'L' ) {
+                    if(current == 0) {
+                        current = 99;
+                    } else {
+                        current = current -1;
+                    }
+                }
+
+                if (direction == 'R') {
+                    if (current == 99) {
+                        current = 0;
+                    } else {
+                        current = current +1;
+                    }
+                }
+
+                console.log('Safe is at : ', current);
+                
+            }
+
+            if (current == 0) {
+                console.log('Safe landed on 0 ! ', timesOfZero, " + 1");
+                return { landedOnZero: true, position: current} 
+            } else {
+                return { landedOnZero: false , position: current}
+            }
+            
+        }
+    </script>
+</body>
+</html>
